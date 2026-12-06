@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FOLDERS="bash tmux ghostty nvim git rofi"
+FOLDERS="bash tmux ghostty nvim git rofi claude opencode"
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # ------------------------------------------------------------
