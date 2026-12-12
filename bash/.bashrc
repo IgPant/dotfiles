@@ -155,6 +155,16 @@ export CYCLONEDDS_URI=file://$HOME/.cyclonedds.xml
 # opencode
 export PATH=/home/igorantunes/.opencode/bin:$PATH
 
+# fortune on new terminal / new tmux window (but not new panes)
+if [ -n "$TMUX" ]; then
+    panes=$(tmux list-panes | wc -l)
+    if [ "$panes" -eq 1 ]; then
+        fortune
+    fi
+else
+    fortune
+fi
+
 usage() {
   openclaw channels list 2>/dev/null | sed -n '/Usage:/,/Docs:/p' | grep -v 'Docs:\|Monthly' | \
     perl -MPOSIX=strftime -pe '
@@ -170,3 +180,4 @@ usage() {
 source "/home/igorantunes/.openclaw/completions/openclaw.bash"
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+

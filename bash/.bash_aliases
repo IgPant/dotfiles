@@ -13,6 +13,14 @@ alias vim='nvim'
 alias espv='. /home/igorantunes/repo/esp-idf/export.sh'
 alias espv2='. /home/igorantunes/repo/esp-idf-v4.3-beta1/export.sh'
 alias rosv='. /opt/ros/jazzy/setup.bash'
+alias lock='loginctl lock-session'
+alias xlock='systemd-inhibit --what=handle-lid-switch:sleep:idle \
+  --mode=block \
+  --why="Keep laptop awake for OpenClaw" \
+  bash -c "loginctl lock-session; exec sleep infinity"'
+
+alias gr='grip -b'
+grpdf() { grip -b "$1" --export /tmp/output.html && google-chrome-stable --headless --no-sandbox --print-to-pdf="${1%.md}.pdf" /tmp/output.html; }
 
 # Claude Code: duas contas (pessoal = claude, empresa = wclaude)
 alias wclaude='CLAUDE_CONFIG_DIR=$HOME/.claude-work claude'
