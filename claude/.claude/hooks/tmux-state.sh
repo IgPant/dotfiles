@@ -1,0 +1,1 @@
+../../.claude-work/hooks/tmux-state.sh
